@@ -33,7 +33,7 @@ final class SettingsPage {
 	}
 
 	public static function menu(): void {
-		add_submenu_page( 'edit.php?post_type=' . Links::POST_TYPE, __( 'Link Cloaker Settings', 'aff-link-cloaker' ), __( 'Settings', 'aff-link-cloaker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=' . Links::POST_TYPE, __( 'Link Cloaker Settings', 'offer-link-cloaker' ), __( 'Settings', 'offer-link-cloaker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**
@@ -41,7 +41,7 @@ final class SettingsPage {
 	 * @return array<string, string>
 	 */
 	public static function pluginLinks( array $links ): array {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'aff-link-cloaker' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'offer-link-cloaker' ) . '</a>' );
 		return $links;
 	}
 
@@ -53,8 +53,8 @@ final class SettingsPage {
 	 * @return array<int|string, string>
 	 */
 	public static function rowMeta( array $meta, string $file ): array {
-		if ( $file === self::$plugin->basename() && ! self::active( 'where-to-buy-pro/where-to-buy-pro.php' ) ) {
-			$meta[] = self::external( self::PRO_URL, __( 'Where to Buy Pro', 'aff-link-cloaker' ) );
+		if ( $file === self::$plugin->basename() && ! self::proActive() ) {
+			$meta[] = self::external( self::PRO_URL, __( 'Where to Buy Pro', 'offer-link-cloaker' ) );
 		}
 		return $meta;
 	}
@@ -69,18 +69,23 @@ final class SettingsPage {
 		return is_plugin_active( $file );
 	}
 
+	/** Pro is loaded. Checked by class, so it doesn't depend on Pro's folder name. */
+	private static function proActive(): bool {
+		return class_exists( 'WhereToBuyPro\App', false );
+	}
+
 	private static function external( string $url, string $text ): string {
 		return sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
 			esc_url( $url ),
 			esc_html( $text ),
-			esc_html__( '(opens in a new tab)', 'aff-link-cloaker' )
+			esc_html__( '(opens in a new tab)', 'offer-link-cloaker' )
 		);
 	}
 
 	/** A short note at the bottom of Settings about Where to Buy and its Pro add-on. Hidden once Pro is active. */
 	private static function companions(): void {
-		if ( self::active( 'where-to-buy-pro/where-to-buy-pro.php' ) ) {
+		if ( self::proActive() ) {
 			return;
 		}
 		$wtb = self::active( 'where-to-buy/where-to-buy.php' );
@@ -90,15 +95,15 @@ final class SettingsPage {
 			if ( ! $wtb ) {
 				printf(
 					/* translators: %s: link to Where to Buy. */
-					esc_html__( 'Recommending products? %s (free) shows a photo, a short description and a button for each store, and can use these cloaked links.', 'aff-link-cloaker' ),
-					self::external( self::WTB_URL, __( 'Where to Buy', 'aff-link-cloaker' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in external().
+					esc_html__( 'Recommending products? %s (free) shows a photo, a short description and a button for each store, and can use these cloaked links.', 'offer-link-cloaker' ),
+					self::external( self::WTB_URL, __( 'Where to Buy', 'offer-link-cloaker' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in external().
 				);
 				echo ' ';
 			}
 			printf(
 				/* translators: %s: link to Where to Buy Pro. */
-				esc_html__( '%s turns your WarriorPlus and JVZoo offers into Where to Buy items in one step and counts clicks for each item.', 'aff-link-cloaker' ),
-				self::external( self::PRO_URL, __( 'Where to Buy Pro', 'aff-link-cloaker' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in external().
+				esc_html__( '%s turns your WarriorPlus and JVZoo offers into Where to Buy items in one step and counts clicks for each item.', 'offer-link-cloaker' ),
+				self::external( self::PRO_URL, __( 'Where to Buy Pro', 'offer-link-cloaker' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in external().
 			);
 			?>
 		</p>
@@ -107,7 +112,7 @@ final class SettingsPage {
 
 	public static function handleTest(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'aff-link-cloaker' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'offer-link-cloaker' ), 403 );
 		}
 		check_admin_referer( 'alc_test_api' );
 
@@ -115,7 +120,7 @@ final class SettingsPage {
 		if ( is_wp_error( $r ) ) {
 			Notices::flash( 'error', $r->get_error_message() );
 		} else {
-			Notices::flash( 'success', __( 'Connected to WarriorPlus. Your API key works.', 'aff-link-cloaker' ) );
+			Notices::flash( 'success', __( 'Connected to WarriorPlus. Your API key works.', 'offer-link-cloaker' ) );
 		}
 		wp_safe_redirect( self::url() );
 		exit;
@@ -137,28 +142,28 @@ final class SettingsPage {
 		};
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Link Cloaker Settings', 'aff-link-cloaker' ); ?></h1>
+			<h1><?php esc_html_e( 'Link Cloaker Settings', 'offer-link-cloaker' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( Settings::GROUP ); ?>
 
 				<h2>WarriorPlus</h2>
 				<table class="form-table">
 					<tr>
-						<th><label for="alc_wp_api_key"><?php esc_html_e( 'API key', 'aff-link-cloaker' ); ?></label></th>
+						<th><label for="alc_wp_api_key"><?php esc_html_e( 'API key', 'offer-link-cloaker' ); ?></label></th>
 						<td>
 							<?php if ( $key_const ) : ?>
-								<p><?php echo wp_kses_post( sprintf( /* translators: %s: constant name */ __( 'Set in <code>wp-config.php</code> with <code>%s</code>.', 'aff-link-cloaker' ), Settings::API_KEY_CONSTANT ) ); ?></p>
+								<p><?php echo wp_kses_post( sprintf( /* translators: %s: constant name */ __( 'Set in <code>wp-config.php</code> with <code>%s</code>.', 'offer-link-cloaker' ), Settings::API_KEY_CONSTANT ) ); ?></p>
 							<?php else : ?>
-								<input type="password" id="alc_wp_api_key" name="<?php echo esc_attr( $name ); ?>[wp_api_key]" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo $has_key ? esc_attr__( 'Saved – leave blank to keep', 'aff-link-cloaker' ) : ''; ?>" />
+								<input type="password" id="alc_wp_api_key" name="<?php echo esc_attr( $name ); ?>[wp_api_key]" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo $has_key ? esc_attr__( 'Saved – leave blank to keep', 'offer-link-cloaker' ) : ''; ?>" />
 								<?php if ( $has_key ) : ?>
-									<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[wp_api_key_clear]" value="1" /> <?php esc_html_e( 'Remove saved key', 'aff-link-cloaker' ); ?></label>
+									<label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[wp_api_key_clear]" value="1" /> <?php esc_html_e( 'Remove saved key', 'offer-link-cloaker' ); ?></label>
 								<?php endif; ?>
 								<p class="description">
 									<?php
 									echo wp_kses_post(
 										sprintf(
 											/* translators: 1: URL, 2: constant name */
-											__( 'Get it from <a href="%1$s" target="_blank" rel="noopener">WarriorPlus → My Account → API Key</a>. To keep it out of the database, define <code>%2$s</code> in wp-config.php instead.', 'aff-link-cloaker' ),
+											__( 'Get it from <a href="%1$s" target="_blank" rel="noopener">WarriorPlus → My Account → API Key</a>. To keep it out of the database, define <code>%2$s</code> in wp-config.php instead.', 'offer-link-cloaker' ),
 											'https://warriorplus.com/account/api',
 											Settings::API_KEY_CONSTANT
 										)
@@ -169,34 +174,34 @@ final class SettingsPage {
 						</td>
 					</tr>
 					<tr>
-						<th><?php esc_html_e( 'Sync', 'aff-link-cloaker' ); ?></th>
+						<th><?php esc_html_e( 'Sync', 'offer-link-cloaker' ); ?></th>
 						<td>
 							<?php
-							$flag( 'auto_sync', __( 'Check my offers twice a day and update links (new affiliate URLs, renamed offers, paused or ended offers)', 'aff-link-cloaker' ) );
-							$flag( 'auto_create', __( 'Also create links automatically for newly approved offers', 'aff-link-cloaker' ) );
+							$flag( 'auto_sync', __( 'Check my offers twice a day and update links (new affiliate URLs, renamed offers, paused or ended offers)', 'offer-link-cloaker' ) );
+							$flag( 'auto_create', __( 'Also create links automatically for newly approved offers', 'offer-link-cloaker' ) );
 							?>
 						</td>
 					</tr>
 				</table>
 
-				<h2><?php esc_html_e( 'Links', 'aff-link-cloaker' ); ?></h2>
+				<h2><?php esc_html_e( 'Links', 'offer-link-cloaker' ); ?></h2>
 				<table class="form-table">
 					<tr>
-						<th><label for="alc_prefix"><?php esc_html_e( 'Link prefix', 'aff-link-cloaker' ); ?></label></th>
+						<th><label for="alc_prefix"><?php esc_html_e( 'Link prefix', 'offer-link-cloaker' ); ?></label></th>
 						<td>
 							<code><?php echo esc_html( trailingslashit( home_url() ) ); ?></code><input type="text" id="alc_prefix" name="<?php echo esc_attr( $name ); ?>[prefix]" value="<?php echo esc_attr( (string) $s['prefix'] ); ?>" class="small-text" /><code>/your-slug/</code>
-							<p class="description"><?php esc_html_e( 'Changing this breaks links you have already shared elsewhere.', 'aff-link-cloaker' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Changing this breaks links you have already shared elsewhere.', 'offer-link-cloaker' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th><label for="alc_inactive_url"><?php esc_html_e( 'Fallback URL', 'aff-link-cloaker' ); ?></label></th>
+						<th><label for="alc_inactive_url"><?php esc_html_e( 'Fallback URL', 'offer-link-cloaker' ); ?></label></th>
 						<td>
 							<input type="url" id="alc_inactive_url" name="<?php echo esc_attr( $name ); ?>[inactive_url]" value="<?php echo esc_attr( (string) $s['inactive_url'] ); ?>" class="large-text" placeholder="https://" />
-							<p class="description"><?php esc_html_e( 'Where to send clicks on links to offers you can no longer earn from (you were paused or banned, or the offer ended). Leave blank to keep sending them to the offer.', 'aff-link-cloaker' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Where to send clicks on links to offers you can no longer earn from (you were paused or banned, or the offer ended). Leave blank to keep sending them to the offer.', 'offer-link-cloaker' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th><label for="alc_redirect"><?php esc_html_e( 'Default redirect', 'aff-link-cloaker' ); ?></label></th>
+						<th><label for="alc_redirect"><?php esc_html_e( 'Default redirect', 'offer-link-cloaker' ); ?></label></th>
 						<td>
 							<select id="alc_redirect" name="<?php echo esc_attr( $name ); ?>[redirect_type]">
 								<?php foreach ( Settings::redirectTypes() as $code => $label ) : ?>
@@ -206,28 +211,28 @@ final class SettingsPage {
 						</td>
 					</tr>
 					<tr>
-						<th><?php esc_html_e( 'Shortcode links', 'aff-link-cloaker' ); ?></th>
+						<th><?php esc_html_e( 'Shortcode links', 'offer-link-cloaker' ); ?></th>
 						<td>
 							<?php
-							$flag( 'nofollow', __( 'Add rel="nofollow"', 'aff-link-cloaker' ) );
-							$flag( 'sponsored', __( 'Add rel="sponsored" (Google’s recommendation for affiliate links)', 'aff-link-cloaker' ) );
-							$flag( 'new_tab', __( 'Open in a new tab', 'aff-link-cloaker' ) );
+							$flag( 'nofollow', __( 'Add rel="nofollow"', 'offer-link-cloaker' ) );
+							$flag( 'sponsored', __( 'Add rel="sponsored" (Google’s recommendation for affiliate links)', 'offer-link-cloaker' ) );
+							$flag( 'new_tab', __( 'Open in a new tab', 'offer-link-cloaker' ) );
 							?>
 						</td>
 					</tr>
 					<tr>
-						<th><?php esc_html_e( 'Tracking', 'aff-link-cloaker' ); ?></th>
+						<th><?php esc_html_e( 'Tracking', 'offer-link-cloaker' ); ?></th>
 						<td>
 							<?php
-							$flag( 'track_clicks', __( 'Count clicks', 'aff-link-cloaker' ) );
-							$flag( 'ignore_bots', __( 'Ignore bots and link previews', 'aff-link-cloaker' ) );
-							$flag( 'pass_query', __( 'Pass query-string parameters through to the destination', 'aff-link-cloaker' ) );
+							$flag( 'track_clicks', __( 'Count clicks', 'offer-link-cloaker' ) );
+							$flag( 'ignore_bots', __( 'Ignore bots and link previews', 'offer-link-cloaker' ) );
+							$flag( 'pass_query', __( 'Pass query-string parameters through to the destination', 'offer-link-cloaker' ) );
 							?>
 						</td>
 					</tr>
 					<tr>
-						<th><?php esc_html_e( 'Uninstall', 'aff-link-cloaker' ); ?></th>
-						<td><?php $flag( 'remove_data', __( 'Delete all links, click history and settings when the plugin is deleted', 'aff-link-cloaker' ) ); ?></td>
+						<th><?php esc_html_e( 'Uninstall', 'offer-link-cloaker' ); ?></th>
+						<td><?php $flag( 'remove_data', __( 'Delete all links, click history and settings when the plugin is deleted', 'offer-link-cloaker' ) ); ?></td>
 					</tr>
 				</table>
 				<?php submit_button(); ?>
@@ -237,7 +242,7 @@ final class SettingsPage {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="alc_test_api" />
 					<?php wp_nonce_field( 'alc_test_api' ); ?>
-					<?php submit_button( __( 'Test WarriorPlus connection', 'aff-link-cloaker' ), 'secondary', 'submit', false ); ?>
+					<?php submit_button( __( 'Test WarriorPlus connection', 'offer-link-cloaker' ), 'secondary', 'submit', false ); ?>
 				</form>
 			<?php endif; ?>
 

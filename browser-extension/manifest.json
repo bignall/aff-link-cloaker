@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
-	"name": "Affiliate Link Cloaker",
-	"version": "0.1.1",
-	"description": "Send the JVZoo products you're approved to promote to your Affiliate Link Cloaker WordPress site as cloaked links.",
+	"name": "Offer Link Cloaker",
+	"version": "0.1.2",
+	"description": "Send the JVZoo products you're approved to promote to your Offer Link Cloaker WordPress site as cloaked links.",
 	"permissions": [
 		"activeTab",
 		"scripting",
@@ -17,7 +17,7 @@
 		"http://*/*"
 	],
 	"action": {
-		"default_title": "Affiliate Link Cloaker",
+		"default_title": "Offer Link Cloaker",
 		"default_popup": "popup.html"
 	},
 	"options_ui": {

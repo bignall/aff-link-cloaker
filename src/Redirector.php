@@ -69,7 +69,7 @@ final class Redirector {
 		nocache_headers();
 		header( 'X-Robots-Tag: noindex, nofollow', true );
 		// wp_redirect, not wp_safe_redirect: affiliate destinations are external by design.
-		wp_redirect( esc_url_raw( $url ), $type, 'Affiliate Link Cloaker' ); // phpcs:ignore WordPress.Security.SafeRedirect
+		wp_redirect( esc_url_raw( $url ), $type, 'Offer Link Cloaker' ); // phpcs:ignore WordPress.Security.SafeRedirect
 		exit;
 	}
 

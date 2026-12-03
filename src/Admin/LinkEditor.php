@@ -34,7 +34,7 @@ final class LinkEditor {
 			return;
 		}
 		wp_enqueue_script( 'alc-admin', App::url( 'assets/admin.js' ), array(), App::version(), true );
-		wp_localize_script( 'alc-admin', 'alcAdmin', array( 'copied' => __( 'Copied!', 'aff-link-cloaker' ) ) );
+		wp_localize_script( 'alc-admin', 'alcAdmin', array( 'copied' => __( 'Copied!', 'offer-link-cloaker' ) ) );
 		wp_enqueue_style( 'alc-admin', App::url( 'assets/admin.css' ), array(), App::version() );
 	}
 
@@ -48,7 +48,7 @@ final class LinkEditor {
 		return sprintf(
 			'<span class="alc-copy"><input type="text" readonly value="%1$s" onfocus="this.select()" /> <button type="button" class="button button-small alc-copy-btn" data-url="%1$s">%2$s</button></span>',
 			esc_attr( $url ),
-			esc_html__( 'Copy', 'aff-link-cloaker' )
+			esc_html__( 'Copy', 'offer-link-cloaker' )
 		);
 	}
 
@@ -59,28 +59,28 @@ final class LinkEditor {
 			return '';
 		}
 		$dead  = Links::isDead( $post_id );
-		$label = 'inactive' === $offer ? __( 'Offer ended', 'aff-link-cloaker' ) : ( '' !== $request ? $request : __( 'Active', 'aff-link-cloaker' ) );
+		$label = 'inactive' === $offer ? __( 'Offer ended', 'offer-link-cloaker' ) : ( '' !== $request ? $request : __( 'Active', 'offer-link-cloaker' ) );
 		return sprintf( '<span class="alc-badge %s">%s</span>', $dead ? 'alc-badge-dead' : 'alc-badge-ok', esc_html( $label ) );
 	}
 
 	/* -------------------------------------------------------------- */
 
 	public static function metaBoxes(): void {
-		add_meta_box( 'alc_link_details', __( 'Link Details', 'aff-link-cloaker' ), array( self::class, 'renderDetails' ), null, 'normal', 'high' );
-		add_meta_box( 'alc_link_stats', __( 'Clicks', 'aff-link-cloaker' ), array( self::class, 'renderStats' ), null, 'side' );
+		add_meta_box( 'alc_link_details', __( 'Link Details', 'offer-link-cloaker' ), array( self::class, 'renderDetails' ), null, 'normal', 'high' );
+		add_meta_box( 'alc_link_stats', __( 'Clicks', 'offer-link-cloaker' ), array( self::class, 'renderStats' ), null, 'side' );
 
 		// The post type supports excerpts so the text has somewhere to live; show it as a
 		// short description instead of WordPress's Excerpt box and its help text about themes.
 		remove_meta_box( 'postexcerpt', Links::POST_TYPE, 'normal' );
-		add_meta_box( 'alc_description', __( 'Short description', 'aff-link-cloaker' ), array( self::class, 'renderDescription' ), null, 'normal', 'default' );
+		add_meta_box( 'alc_description', __( 'Short description', 'offer-link-cloaker' ), array( self::class, 'renderDescription' ), null, 'normal', 'default' );
 	}
 
 	public static function renderDescription( WP_Post $post ): void {
 		printf(
 			'<label class="screen-reader-text" for="excerpt">%s</label><textarea rows="3" cols="40" name="excerpt" id="excerpt" class="large-text">%s</textarea><p class="description">%s</p>',
-			esc_html__( 'Short description', 'aff-link-cloaker' ),
+			esc_html__( 'Short description', 'offer-link-cloaker' ),
 			esc_textarea( $post->post_excerpt ),
-			esc_html__( 'A sentence or two about the product, for your own reference. It isn’t shown on the site yet.', 'aff-link-cloaker' )
+			esc_html__( 'A sentence or two about the product, for your own reference. It isn’t shown on the site yet.', 'offer-link-cloaker' )
 		);
 	}
 
@@ -93,49 +93,49 @@ final class LinkEditor {
 		?>
 		<table class="form-table alc-form">
 			<tr>
-				<th><?php esc_html_e( 'Cloaked link', 'aff-link-cloaker' ); ?></th>
+				<th><?php esc_html_e( 'Cloaked link', 'offer-link-cloaker' ); ?></th>
 				<td>
 					<?php
 					if ( $cloaked ) {
 						echo self::copyField( $cloaked ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in copyField().
 					} else {
-						echo '<em>' . esc_html__( 'Publish this link to activate its cloaked URL.', 'aff-link-cloaker' ) . '</em>';
+						echo '<em>' . esc_html__( 'Publish this link to activate its cloaked URL.', 'offer-link-cloaker' ) . '</em>';
 					}
 					?>
 				</td>
 			</tr>
 			<tr>
-				<th><?php esc_html_e( 'Shortcode', 'aff-link-cloaker' ); ?></th>
+				<th><?php esc_html_e( 'Shortcode', 'offer-link-cloaker' ); ?></th>
 				<td>
 					<?php
 					if ( $cloaked ) {
 						echo self::copyField( self::shortcode( $post ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in copyField().
-						echo '<p class="description">' . esc_html__( 'Paste into a post or page to show this link. Add text between [alc_link …] and [/alc_link] to change the link text.', 'aff-link-cloaker' ) . '</p>';
+						echo '<p class="description">' . esc_html__( 'Paste into a post or page to show this link. Add text between [alc_link …] and [/alc_link] to change the link text.', 'offer-link-cloaker' ) . '</p>';
 					} else {
-						echo '<em>' . esc_html__( 'Available once the link is published.', 'aff-link-cloaker' ) . '</em>';
+						echo '<em>' . esc_html__( 'Available once the link is published.', 'offer-link-cloaker' ) . '</em>';
 					}
 					?>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="alc_slug"><?php esc_html_e( 'Slug', 'aff-link-cloaker' ); ?></label></th>
+				<th><label for="alc_slug"><?php esc_html_e( 'Slug', 'offer-link-cloaker' ); ?></label></th>
 				<td>
 					<code><?php echo esc_html( trailingslashit( home_url( (string) Settings::get( 'prefix' ) ) ) ); ?></code>
 					<input type="text" id="alc_slug" name="alc_slug" value="<?php echo esc_attr( $post->post_name ); ?>" class="regular-text" />
 				</td>
 			</tr>
 			<tr>
-				<th><label for="alc_target_url"><?php esc_html_e( 'Affiliate URL', 'aff-link-cloaker' ); ?></label></th>
+				<th><label for="alc_target_url"><?php esc_html_e( 'Affiliate URL', 'offer-link-cloaker' ); ?></label></th>
 				<td>
 					<input type="url" id="alc_target_url" name="alc_target_url" value="<?php echo esc_attr( Links::meta( $post->ID, 'target_url' ) ); ?>" class="large-text" placeholder="https://" />
 					<?php if ( $source && $source->hasOfferApi() ) : ?>
-						<p class="description"><?php echo esc_html( sprintf( /* translators: %s: network name */ __( 'Kept up to date by the %s sync.', 'aff-link-cloaker' ), $source->label() ) ); ?></p>
+						<p class="description"><?php echo esc_html( sprintf( /* translators: %s: network name */ __( 'Kept up to date by the %s sync.', 'offer-link-cloaker' ), $source->label() ) ); ?></p>
 					<?php endif; ?>
 				</td>
 			</tr>
 			<?php if ( $source ) : ?>
 			<tr>
-				<th><?php esc_html_e( 'Offer', 'aff-link-cloaker' ); ?></th>
+				<th><?php esc_html_e( 'Offer', 'offer-link-cloaker' ); ?></th>
 				<td>
 					<?php
 					echo esc_html( $source->label() );
@@ -148,27 +148,27 @@ final class LinkEditor {
 					echo ' ' . self::statusBadge( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in statusBadge().
 					if ( $synced ) {
 						/* translators: %s: time ago */
-						echo '<p class="description">' . esc_html( sprintf( __( 'Last synced %s ago.', 'aff-link-cloaker' ), human_time_diff( $synced ) ) ) . '</p>';
+						echo '<p class="description">' . esc_html( sprintf( __( 'Last synced %s ago.', 'offer-link-cloaker' ), human_time_diff( $synced ) ) ) . '</p>';
 					}
 					?>
 				</td>
 			</tr>
 			<?php endif; ?>
 			<tr>
-				<th><?php esc_html_e( 'Clicks go to', 'aff-link-cloaker' ); ?></th>
+				<th><?php esc_html_e( 'Clicks go to', 'offer-link-cloaker' ); ?></th>
 				<td>
 					<?php if ( $dest ) : ?>
 						<a href="<?php echo esc_url( $dest ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $dest ); ?></a>
 					<?php else : ?>
-						<span class="alc-warn"><?php esc_html_e( 'No valid destination: this link shows a 404.', 'aff-link-cloaker' ); ?></span>
+						<span class="alc-warn"><?php esc_html_e( 'No valid destination: this link shows a 404.', 'offer-link-cloaker' ); ?></span>
 					<?php endif; ?>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="alc_redirect_type"><?php esc_html_e( 'Redirect type', 'aff-link-cloaker' ); ?></label></th>
+				<th><label for="alc_redirect_type"><?php esc_html_e( 'Redirect type', 'offer-link-cloaker' ); ?></label></th>
 				<td>
 					<select id="alc_redirect_type" name="alc_redirect_type">
-						<option value=""><?php esc_html_e( 'Site default', 'aff-link-cloaker' ); ?></option>
+						<option value=""><?php esc_html_e( 'Site default', 'offer-link-cloaker' ); ?></option>
 						<?php foreach ( Settings::redirectTypes() as $code => $label ) : ?>
 							<option value="<?php echo esc_attr( (string) $code ); ?>" <?php selected( (int) Links::meta( $post->ID, 'redirect_type' ), $code ); ?>><?php echo esc_html( $label ); ?></option>
 						<?php endforeach; ?>
@@ -182,11 +182,11 @@ final class LinkEditor {
 	public static function renderStats( WP_Post $post ): void {
 		printf(
 			'<p>%s <strong>%s</strong><br>%s <strong>%s</strong><br>%s <strong>%s</strong></p>',
-			esc_html__( 'Total:', 'aff-link-cloaker' ),
+			esc_html__( 'Total:', 'offer-link-cloaker' ),
 			esc_html( number_format_i18n( Clicks::count( $post->ID ) ) ),
-			esc_html__( 'Last 30 days:', 'aff-link-cloaker' ),
+			esc_html__( 'Last 30 days:', 'offer-link-cloaker' ),
 			esc_html( number_format_i18n( Clicks::count( $post->ID, 30 ) ) ),
-			esc_html__( 'Last 7 days:', 'aff-link-cloaker' ),
+			esc_html__( 'Last 7 days:', 'offer-link-cloaker' ),
 			esc_html( number_format_i18n( Clicks::count( $post->ID, 7 ) ) )
 		);
 	}
@@ -203,10 +203,10 @@ final class LinkEditor {
 	 * @return array<string, mixed>
 	 */
 	public static function filterSlug( array $data, array $postarr ): array {
-		if ( Links::POST_TYPE !== $data['post_type'] || ! isset( $_POST['alc_slug'] ) || ! self::nonceOk() ) {
+		if ( Links::POST_TYPE !== $data['post_type'] || ! isset( $_POST['alc_slug'] ) || ! self::nonceOk() ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in nonceOk().
 			return $data;
 		}
-		$slug = sanitize_title( wp_unslash( $_POST['alc_slug'] ) );
+		$slug = sanitize_title( wp_unslash( $_POST['alc_slug'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in nonceOk().
 		if ( '' !== $slug ) {
 			$data['post_name'] = wp_unique_post_slug( $slug, (int) ( $postarr['ID'] ?? 0 ), (string) $data['post_status'], Links::POST_TYPE, 0 );
 		}
@@ -217,10 +217,10 @@ final class LinkEditor {
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! self::nonceOk() || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$url = esc_url_raw( wp_unslash( $_POST['alc_target_url'] ?? '' ), array( 'http', 'https' ) );
+		$url = esc_url_raw( wp_unslash( $_POST['alc_target_url'] ?? '' ), array( 'http', 'https' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in nonceOk().
 		Links::setMeta( $post_id, 'target_url', $url );
 
-		$type = absint( $_POST['alc_redirect_type'] ?? 0 );
+		$type = absint( $_POST['alc_redirect_type'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in nonceOk().
 		Links::setMeta( $post_id, 'redirect_type', array_key_exists( $type, Settings::redirectTypes() ) ? $type : '' );
 	}
 
@@ -235,10 +235,10 @@ final class LinkEditor {
 		foreach ( $cols as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$new['alc_url']       = __( 'Cloaked URL', 'aff-link-cloaker' );
-				$new['alc_shortcode'] = __( 'Shortcode', 'aff-link-cloaker' );
-				$new['alc_source'] = __( 'Source', 'aff-link-cloaker' );
-				$new['alc_clicks'] = __( 'Clicks (30d / total)', 'aff-link-cloaker' );
+				$new['alc_url']       = __( 'Cloaked URL', 'offer-link-cloaker' );
+				$new['alc_shortcode'] = __( 'Shortcode', 'offer-link-cloaker' );
+				$new['alc_source'] = __( 'Source', 'offer-link-cloaker' );
+				$new['alc_clicks'] = __( 'Clicks (30d / total)', 'offer-link-cloaker' );
 			}
 		}
 		return $new;
@@ -255,7 +255,7 @@ final class LinkEditor {
 				break;
 			case 'alc_source':
 				$source = App::instance()->sources->get( Links::meta( $post_id, 'source' ) );
-				echo esc_html( $source ? $source->label() : __( 'Manual', 'aff-link-cloaker' ) );
+				echo esc_html( $source ? $source->label() : __( 'Manual', 'offer-link-cloaker' ) );
 				$vendor = Links::meta( $post_id, 'vendor' );
 				if ( '' !== $vendor ) {
 					echo '<br><small>' . esc_html( $vendor ) . '</small>';

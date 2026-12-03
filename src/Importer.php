@@ -40,15 +40,15 @@ final class Importer {
 
 		if ( ! $existing ) {
 			if ( $args['update_only'] ) {
-				return new WP_Error( 'alc_not_found', __( 'No existing link for this offer.', 'aff-link-cloaker' ) );
+				return new WP_Error( 'alc_not_found', __( 'No existing link for this offer.', 'offer-link-cloaker' ) );
 			}
 			if ( ! Links::isValidDestination( $offer->affiliateUrl ) ) {
 				return new WP_Error(
 					'alc_no_link',
 					'' !== $offer->requestStatus && 'ACTIVE' !== $offer->requestStatus
 						/* translators: %s: affiliate status such as REQUEST or PAUSED */
-						? sprintf( __( 'No affiliate link yet: your status for this offer is %s.', 'aff-link-cloaker' ), $offer->requestStatus )
-						: __( 'Not a valid http(s) affiliate link.', 'aff-link-cloaker' )
+						? sprintf( __( 'No affiliate link yet: your status for this offer is %s.', 'offer-link-cloaker' ), $offer->requestStatus )
+						: __( 'Not a valid http(s) affiliate link.', 'offer-link-cloaker' )
 				);
 			}
 
@@ -126,7 +126,7 @@ final class Importer {
 			$url  = preg_match( '#^https?://#i', $raw ) ? esc_url_raw( $raw, array( 'http', 'https' ) ) : '';
 
 			if ( ! Links::isValidDestination( $url ) ) {
-				$results[] = self::result( new Offer( '', '', $name, $raw ), 'error', 0, new WP_Error( 'alc_bad_url', __( 'Not a valid http(s) link.', 'aff-link-cloaker' ) ) );
+				$results[] = self::result( new Offer( '', '', $name, $raw ), 'error', 0, new WP_Error( 'alc_bad_url', __( 'Not a valid http(s) link.', 'offer-link-cloaker' ) ) );
 				continue;
 			}
 			$offer = App::instance()->sources->offerFromUrl( $url, $name );

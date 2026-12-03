@@ -1,15 +1,17 @@
-=== Affiliate Link Cloaker ===
+=== Offer Link Cloaker ===
 Contributors: bignall
 Tags: affiliate, links, cloaking, warriorplus, jvzoo
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 Pull your affiliate offers from WarriorPlus and JVZoo and turn them into short, cloaked, trackable links.
 
 == Description ==
+
+Formerly Affiliate Link Cloaker.
 
 Website and guide: https://bignall.github.io/aff-link-cloaker/
 
@@ -34,7 +36,7 @@ Website and guide: https://bignall.github.io/aff-link-cloaker/
 
 == Works with Where to Buy ==
 
-[Where to Buy](https://bignall.github.io/where-to-buy/) (free) shows the things you recommend with a photo, a short description and a button for each store, and any store can use one of your cloaked links. [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/), a paid add-on from RB Creative Solutions, turns your WarriorPlus and JVZoo offers into Where to Buy items in one step and counts clicks for each item.
+[Where to Buy](https://bignall.github.io/where-to-buy/) (free) shows the things you recommend with a photo, a short description and a button for each store, and any store can use one of your cloaked links. [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/), a free add-on from RB Creative Solutions, turns your WarriorPlus and JVZoo offers into Where to Buy items in one step and counts clicks for each item.
 
 == Shortcode ==
 
@@ -65,7 +67,7 @@ Links get the same checks as the Paste tab, and existing links are reported, not
 
 == External services ==
 
-Affiliate Link Cloaker talks to two outside services, only for the features you use:
+Offer Link Cloaker talks to two outside services, only for the features you use:
 
 * **WarriorPlus API** (warriorplus.com). When you add a WarriorPlus API key, the plugin sends it to WarriorPlus to list your affiliate offers and their links: when you open Import Offers, click Refresh or Test connection, and during the twice-daily sync. Nothing else about your site or visitors is sent. WarriorPlus terms: https://warriorplus.com/legal/tos and privacy policy: https://warriorplus.com/legal/privacy
 * **JVZoo** (jvzoo.com). When you paste a JVZoo link, the plugin loads that product's public JVZoo page to read its name. Only the product number is sent, as part of the page address. JVZoo terms: https://www.jvzoo.com/terms and privacy policy: https://www.jvzoo.com/privacy
@@ -77,7 +79,7 @@ Visitors who click a cloaked link are redirected to the address you set; the plu
     composer install          # also prefixes WP Foundation into vendor-prefixed/ with Strauss
     bin/build-zip.sh          # release zip in dist/, without dev tools
 
-To release: bump "Version:" in aff-link-cloaker.php and "Stable tag:" here, optionally add
+To release: bump "Version:" in offer-link-cloaker.php and "Stable tag:" here, optionally add
 release-notes/vX.Y.Z.md, commit, then push a tag `vX.Y.Z`. The Release workflow builds the zip
 and publishes a GitHub release with it attached. Start the notes file with a heading such as
 `# vX.Y.Z: Short summary` to use it as the release title (otherwise the title is the tag).
@@ -85,7 +87,17 @@ Without a notes file, GitHub generates notes from the commits.
 
 Strauss rewrites `use Bignall\WPFoundation\...` in src/ to `AffLinkCloaker\Vendor\Bignall\WPFoundation\...`; that's expected and committed.
 
+== Upgrade Notice ==
+
+= 0.5.0 =
+Renamed from Affiliate Link Cloaker. Install this, then deactivate and delete the old plugin. Links, clicks and settings are kept.
+
 == Changelog ==
+
+= 0.5.0 =
+* New name: Offer Link Cloaker (formerly Affiliate Link Cloaker), ready for WordPress.org. The plugin folder is now offer-link-cloaker.
+* Moving from Affiliate Link Cloaker: install this version, then deactivate and delete the old one. Your links, clicks and settings are kept. If both are active, a notice says so.
+* Where to Buy Pro is now a free add-on, and the note about it is hidden by checking for Pro itself, not its folder.
 
 = 0.4.0 =
 * Ready for WordPress.org: tested with WordPress 7.1, an External services section in this readme, and fixes from Plugin Check.

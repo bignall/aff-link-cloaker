@@ -56,7 +56,7 @@ async function alcApi( path, { method = 'GET', body } = {}, settings ) {
 	}
 	if ( ! res.ok ) {
 		if ( res.status === 404 ) {
-			throw new Error( 'The Affiliate Link Cloaker plugin (0.3.0 or newer) wasn\'t found on that site. Is it active, and are permalinks enabled?' );
+			throw new Error( 'The Offer Link Cloaker plugin (0.3.0 or newer) wasn\'t found on that site. Is it active, and are permalinks enabled?' );
 		}
 		throw new Error( ( data && data.message ) || `The site answered with HTTP ${ res.status }.` );
 	}

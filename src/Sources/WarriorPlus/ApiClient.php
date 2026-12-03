@@ -29,7 +29,7 @@ final class ApiClient {
 	 */
 	public function get( string $path, array $query = array() ): array|WP_Error {
 		if ( '' === $this->apiKey ) {
-			return new WP_Error( 'alc_wplus_no_key', __( 'No WarriorPlus API key is set.', 'aff-link-cloaker' ) );
+			return new WP_Error( 'alc_wplus_no_key', __( 'No WarriorPlus API key is set.', 'offer-link-cloaker' ) );
 		}
 
 		$url      = add_query_arg( array_map( 'rawurlencode', array_map( 'strval', $query ) ), self::BASE . $path );
@@ -60,12 +60,12 @@ final class ApiClient {
 
 		$message = (string) ( $body['errors']['message'] ?? $body['error'] ?? '' );
 		return match ( $code ) {
-			401     => new WP_Error( 'alc_wplus_auth', __( 'WarriorPlus rejected the API key. Check it under Affiliate Links → Settings.', 'aff-link-cloaker' ) . ( $message ? " ({$message})" : '' ) ),
-			429     => new WP_Error( 'alc_wplus_rate_limited', __( 'WarriorPlus is rate-limiting requests. Try again in a few minutes.', 'aff-link-cloaker' ) ),
+			401     => new WP_Error( 'alc_wplus_auth', __( 'WarriorPlus rejected the API key. Check it under Affiliate Links → Settings.', 'offer-link-cloaker' ) . ( $message ? " ({$message})" : '' ) ),
+			429     => new WP_Error( 'alc_wplus_rate_limited', __( 'WarriorPlus is rate-limiting requests. Try again in a few minutes.', 'offer-link-cloaker' ) ),
 			default => new WP_Error(
 				'alc_wplus_http',
 				/* translators: 1: HTTP status, 2: error message */
-				sprintf( __( 'WarriorPlus API error (HTTP %1$d): %2$s', 'aff-link-cloaker' ), $code, $message ? $message : __( 'unexpected response', 'aff-link-cloaker' ) )
+				sprintf( __( 'WarriorPlus API error (HTTP %1$d): %2$s', 'offer-link-cloaker' ), $code, $message ? $message : __( 'unexpected response', 'offer-link-cloaker' ) )
 			),
 		};
 	}

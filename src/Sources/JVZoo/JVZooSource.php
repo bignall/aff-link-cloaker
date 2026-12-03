@@ -50,7 +50,7 @@ final class JVZooSource implements Source {
 	}
 
 	public function listOffers( bool $fresh = false ): array|\WP_Error {
-		return new \WP_Error( 'alc_jvzoo_no_listing', __( "JVZoo's API can't list the products you promote. Paste your JVZoo links instead.", 'aff-link-cloaker' ) );
+		return new \WP_Error( 'alc_jvzoo_no_listing', __( "JVZoo's API can't list the products you promote. Paste your JVZoo links instead.", 'offer-link-cloaker' ) );
 	}
 
 	/**
@@ -80,7 +80,7 @@ final class JVZooSource implements Source {
 		if ( null === $link ) {
 			$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 			if ( preg_match( '/^(?:www\.)?(?:jvzoo\.com|jvz[1-9]\.com)$/', $host ) ) {
-				return new \WP_Error( 'alc_not_affiliate_link', __( 'This is a JVZoo page, not your affiliate link. JVZoo affiliate links look like https://www.jvzoo.com/c/<your affiliate ID>/<product ID>.', 'aff-link-cloaker' ) );
+				return new \WP_Error( 'alc_not_affiliate_link', __( 'This is a JVZoo page, not your affiliate link. JVZoo affiliate links look like https://www.jvzoo.com/c/<your affiliate ID>/<product ID>.', 'offer-link-cloaker' ) );
 			}
 			return null;
 		}

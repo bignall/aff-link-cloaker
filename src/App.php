@@ -52,7 +52,7 @@ final class App {
 
 	public static function instance(): self {
 		if ( null === self::$instance ) {
-			throw new \LogicException( 'Affiliate Link Cloaker is not ready yet.' );
+			throw new \LogicException( 'Offer Link Cloaker is not ready yet.' );
 		}
 		return self::$instance;
 	}

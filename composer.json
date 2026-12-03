@@ -1,5 +1,5 @@
 {
-	"name": "arbe/aff-link-cloaker",
+	"name": "arbe/offer-link-cloaker",
 	"description": "Import affiliate offers (WarriorPlus first) and turn them into cloaked, trackable redirect links.",
 	"homepage": "https://bignall.github.io/aff-link-cloaker/",
 	"type": "wordpress-plugin",

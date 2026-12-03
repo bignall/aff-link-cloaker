@@ -53,9 +53,9 @@ final class Settings {
 	/** @return array<int, string> */
 	public static function redirectTypes(): array {
 		return array(
-			301 => __( '301 Moved Permanently', 'aff-link-cloaker' ),
-			302 => __( '302 Found', 'aff-link-cloaker' ),
-			307 => __( '307 Temporary Redirect (recommended)', 'aff-link-cloaker' ),
+			301 => __( '301 Moved Permanently', 'offer-link-cloaker' ),
+			302 => __( '302 Found', 'offer-link-cloaker' ),
+			307 => __( '307 Temporary Redirect (recommended)', 'offer-link-cloaker' ),
 		);
 	}
 

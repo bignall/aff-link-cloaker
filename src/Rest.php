@@ -82,8 +82,8 @@ final class Rest {
 		return new WP_Error(
 			'alc_forbidden',
 			is_user_logged_in()
-				? __( 'Your WordPress user is not allowed to create affiliate links.', 'aff-link-cloaker' )
-				: __( 'Not signed in. Check the site address, user name and Application Password.', 'aff-link-cloaker' ),
+				? __( 'Your WordPress user is not allowed to create affiliate links.', 'offer-link-cloaker' )
+				: __( 'Not signed in. Check the site address, user name and Application Password.', 'offer-link-cloaker' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
 	}
@@ -92,7 +92,7 @@ final class Rest {
 		$user = wp_get_current_user();
 		return new WP_REST_Response(
 			array(
-				'plugin'      => 'aff-link-cloaker',
+				'plugin'      => 'offer-link-cloaker',
 				'version'     => App::version(),
 				'site'        => get_bloginfo( 'name' ),
 				'user'        => $user->display_name,

@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag like v0.2.1 to build the plugin zip and publish a GitHub release with it attached.
-# The tag must match the "Version:" header in aff-link-cloaker.php.
+# The tag must match the "Version:" header in offer-link-cloaker.php.
 # Release notes come from release-notes/<tag>.md if it exists, otherwise from the commit history.
 # If that file starts with a "# Heading" line, the heading is the release title; otherwise the tag is.
 
@@ -33,9 +33,9 @@ jobs:
         id: version
         run: |
           TAG="${GITHUB_REF_NAME}"
-          VERSION="$(sed -n 's/^ \* Version: *//p' aff-link-cloaker.php | tr -d '[:space:]')"
+          VERSION="$(sed -n 's/^ \* Version: *//p' offer-link-cloaker.php | tr -d '[:space:]')"
           if [ "v${VERSION}" != "${TAG}" ]; then
-            echo "::error::Tag ${TAG} does not match plugin Version: ${VERSION} in aff-link-cloaker.php"
+            echo "::error::Tag ${TAG} does not match plugin Version: ${VERSION} in offer-link-cloaker.php"
             exit 1
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
@@ -49,10 +49,10 @@ jobs:
 
       - name: Smoke-check the zip
         run: |
-          ZIP="dist/aff-link-cloaker-${{ steps.version.outputs.version }}.zip"
+          ZIP="dist/offer-link-cloaker-${{ steps.version.outputs.version }}.zip"
           unzip -tq "$ZIP"
-          for f in aff-link-cloaker.php vendor/autoload.php vendor-prefixed/autoload.php src/Bootstrap.php; do
-            unzip -l "$ZIP" "aff-link-cloaker/$f" > /dev/null || { echo "::error::Missing $f in zip"; exit 1; }
+          for f in offer-link-cloaker.php vendor/autoload.php vendor-prefixed/autoload.php src/Bootstrap.php; do
+            unzip -l "$ZIP" "offer-link-cloaker/$f" > /dev/null || { echo "::error::Missing $f in zip"; exit 1; }
           done
           mkdir -p /tmp/check && unzip -q "$ZIP" -d /tmp/check
           find /tmp/check -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
@@ -62,7 +62,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          ZIP="dist/aff-link-cloaker-${{ steps.version.outputs.version }}.zip"
+          ZIP="dist/offer-link-cloaker-${{ steps.version.outputs.version }}.zip"
           EXTENSION_ZIP="${{ steps.extension.outputs.zip }}"
           # Title from the notes file's "# Heading" (else the tag); body is the rest of the file.
           BODY="${RUNNER_TEMP}/release-notes.md"

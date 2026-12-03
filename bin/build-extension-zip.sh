@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-$ROOT/dist}"; mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$ROOT/browser-extension/manifest.json")"
-ZIP="$OUT/aff-link-cloaker-extension-$VERSION.zip"
+ZIP="$OUT/offer-link-cloaker-extension-$VERSION.zip"
 
 for f in "$ROOT"/browser-extension/*.js; do node --check "$f"; done
 rm -f "$ZIP"

@@ -43,7 +43,7 @@ final class Notices {
 		if ( is_array( $last ) && ! empty( $last['errors'] ) ) {
 			printf(
 				'<div class="notice notice-error"><p>%s</p><ul class="alc-results"><li>%s</li></ul></div>',
-				esc_html__( 'The last offer sync failed:', 'aff-link-cloaker' ),
+				esc_html__( 'The last offer sync failed:', 'offer-link-cloaker' ),
 				implode( '</li><li>', array_map( 'esc_html', $last['errors'] ) )
 			);
 		}
@@ -56,12 +56,12 @@ final class Notices {
 					esc_html(
 						sprintf(
 							/* translators: %d: number of links */
-							_n( '%d link points to an offer you can no longer earn from (paused, banned or the offer ended).', '%d links point to offers you can no longer earn from (paused, banned or the offer ended).', $dead, 'aff-link-cloaker' ),
+							_n( '%d link points to an offer you can no longer earn from (paused, banned or the offer ended).', '%d links point to offers you can no longer earn from (paused, banned or the offer ended).', $dead, 'offer-link-cloaker' ),
 							$dead
 						)
 					),
 					esc_url( admin_url( 'edit.php?post_type=' . Links::POST_TYPE . '&page=' . SettingsPage::SLUG ) ),
-					esc_html__( 'Set a fallback URL for them', 'aff-link-cloaker' )
+					esc_html__( 'Set a fallback URL for them', 'offer-link-cloaker' )
 				);
 			}
 		}

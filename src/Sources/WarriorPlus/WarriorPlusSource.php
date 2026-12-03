@@ -108,7 +108,7 @@ final class WarriorPlusSource implements Source {
 			return null;
 		}
 		if ( ! preg_match( '#^o2/a/([a-z0-9]+)#i', $path, $m ) ) {
-			return new \WP_Error( 'alc_not_affiliate_link', __( 'This is a WarriorPlus page, not your affiliate link. Use the link from "Get Link" on your affiliate offers page (it contains /o2/a/).', 'aff-link-cloaker' ) );
+			return new \WP_Error( 'alc_not_affiliate_link', __( 'This is a WarriorPlus page, not your affiliate link. Use the link from "Get Link" on your affiliate offers page (it contains /o2/a/).', 'offer-link-cloaker' ) );
 		}
 
 		return new Offer(

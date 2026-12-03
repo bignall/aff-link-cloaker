@@ -39,13 +39,13 @@ final class Links {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Affiliate Links', 'aff-link-cloaker' ),
-					'singular_name' => __( 'Affiliate Link', 'aff-link-cloaker' ),
-					'add_new_item'  => __( 'Add Affiliate Link', 'aff-link-cloaker' ),
-					'edit_item'     => __( 'Edit Affiliate Link', 'aff-link-cloaker' ),
-					'search_items'  => __( 'Search Affiliate Links', 'aff-link-cloaker' ),
-					'not_found'     => __( 'No affiliate links found.', 'aff-link-cloaker' ),
-					'menu_name'     => __( 'Affiliate Links', 'aff-link-cloaker' ),
+					'name'          => __( 'Affiliate Links', 'offer-link-cloaker' ),
+					'singular_name' => __( 'Affiliate Link', 'offer-link-cloaker' ),
+					'add_new_item'  => __( 'Add Affiliate Link', 'offer-link-cloaker' ),
+					'edit_item'     => __( 'Edit Affiliate Link', 'offer-link-cloaker' ),
+					'search_items'  => __( 'Search Affiliate Links', 'offer-link-cloaker' ),
+					'not_found'     => __( 'No affiliate links found.', 'offer-link-cloaker' ),
+					'menu_name'     => __( 'Affiliate Links', 'offer-link-cloaker' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -64,8 +64,8 @@ final class Links {
 			self::POST_TYPE,
 			array(
 				'labels'            => array(
-					'name'          => __( 'Link Categories', 'aff-link-cloaker' ),
-					'singular_name' => __( 'Link Category', 'aff-link-cloaker' ),
+					'name'          => __( 'Link Categories', 'offer-link-cloaker' ),
+					'singular_name' => __( 'Link Category', 'offer-link-cloaker' ),
 				),
 				'public'            => false,
 				'show_ui'           => true,
