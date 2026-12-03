@@ -13,12 +13,12 @@ Pull your affiliate offers from WarriorPlus and JVZoo and turn them into short, 
 
 Formerly Affiliate Link Cloaker.
 
-Website and guide: https://bignall.github.io/aff-link-cloaker/
+Website and guide: https://bignall.github.io/offer-link-cloaker/
 
 * Lists every WarriorPlus offer you're an affiliate for, straight from the WarriorPlus V2 API, with an "Approved only" filter. Tick the offers you want and get a cloaked link for each, e.g. https://yoursite.com/go/ai-video-maker/
 * The affiliate URL is the same one WarriorPlus's "Get Link" button shows (the API's promote_url). No scraping, no WarriorPlus login stored.
 * JVZoo: paste your JVZoo affiliate links (https://www.jvzoo.com/c/<affiliate>/<product>, or the jvz1.com–jvz9.com short links). Product names are filled in from JVZoo, and sub-IDs are passed to JVZoo as its tracking ID (?tid=), so they show up in your JVZoo stats. JVZoo's API only covers vendors' own products, so JVZoo offers can't be listed automatically.
-* Browser extension for JVZoo: while you're signed in to JVZoo, it reads your Approved Products page and creates the cloaked links on your site in one click. See the website for how to install it: https://bignall.github.io/aff-link-cloaker/
+* Browser extension for JVZoo: while you're signed in to JVZoo, it reads your Approved Products page and creates the cloaked links on your site in one click. See the website for how to install it: https://bignall.github.io/offer-link-cloaker/
 * Or paste a list of affiliate links from any network, one per line ("Name | URL" or just the URL). A network page pasted by mistake (a sales or offer page instead of your affiliate link) is rejected with an explanation.
 * Twice-daily sync (WP-Cron): picks up changed affiliate URLs and renamed offers, flags links whose offer you've been paused or banned from or that has ended, and optionally creates links for newly approved offers.
 * Fallback URL: send clicks on dead offers somewhere useful instead of a page that won't pay you.

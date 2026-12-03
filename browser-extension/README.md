@@ -6,7 +6,7 @@ JVZoo's API is vendor-only: it can't list the products you promote or give you y
 
 ## Install
 
-1. Download `offer-link-cloaker-extension-<version>.zip` from the [releases](https://github.com/bignall/aff-link-cloaker/releases) and unzip it.
+1. Download `offer-link-cloaker-extension-<version>.zip` from the [releases](https://github.com/bignall/offer-link-cloaker/releases) and unzip it.
 2. In Chrome (or Edge, Brave, any Chromium browser), open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the unzipped folder.
 3. Pin the extension to the toolbar.
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Offer Link Cloaker
- * Plugin URI:        https://bignall.github.io/aff-link-cloaker/
+ * Plugin URI:        https://bignall.github.io/offer-link-cloaker/
  * Description:       Import your affiliate offers from WarriorPlus and JVZoo and turn them into short, cloaked, trackable redirect links you can use on this site or anywhere else.
  * Version:           0.5.2
  * Requires at least: 6.4
