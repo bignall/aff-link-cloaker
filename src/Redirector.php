@@ -59,7 +59,8 @@ final class Redirector {
 			Clicks::record( $post->ID, $subid );
 		}
 
-		do_action( 'alc_before_redirect', $post->ID, $url, $subid );
+		do_action_deprecated( 'alc_before_redirect', array( $post->ID, $url, $subid ), '0.5.1', 'offer_link_cloaker_before_redirect' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		do_action( 'offer_link_cloaker_before_redirect', $post->ID, $url, $subid );
 
 		$type = (int) Links::meta( $post->ID, 'redirect_type' );
 		if ( ! array_key_exists( $type, Settings::redirectTypes() ) ) {

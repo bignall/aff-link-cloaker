@@ -4,7 +4,7 @@ Tags: affiliate, links, cloaking, warriorplus, jvzoo
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 
 Pull your affiliate offers from WarriorPlus and JVZoo and turn them into short, cloaked, trackable links.
@@ -55,13 +55,15 @@ Links get the same checks as the Paste tab, and existing links are reported, not
 
 == Hooks ==
 
-* `alc_register_sources( SourceRegistry $sources )`: add more networks (implement `AffLinkCloaker\Sources\Source`).
-* `alc_destination_url( $url, $link_id, $subid )`: filter the final destination, e.g. to pass the sub-ID to a network that supports it.
-* `alc_before_redirect( $link_id, $url, $subid )`: runs just before the redirect.
+* `offer_link_cloaker_register_sources( SourceRegistry $sources )`: add more networks (implement `AffLinkCloaker\Sources\Source`).
+* `offer_link_cloaker_destination_url( $url, $link_id, $subid )`: filter the final destination, e.g. to pass the sub-ID to a network that supports it.
+* `offer_link_cloaker_before_redirect( $link_id, $url, $subid )`: runs just before the redirect.
+
+Before 0.5.1 these hooks started with `alc_`. The old names still work but are deprecated.
 
 == Notes ==
 
-* Sub-IDs are always recorded in your click log. JVZoo links also pass them to JVZoo as `?tid=`. They are not passed to WarriorPlus, because its docs don't describe a sub-ID format for promote URLs; use the `alc_destination_url` filter if you know yours.
+* Sub-IDs are always recorded in your click log. JVZoo links also pass them to JVZoo as `?tid=`. They are not passed to WarriorPlus, because its docs don't describe a sub-ID format for promote URLs; use the `offer_link_cloaker_destination_url` filter if you know yours.
 * The WarriorPlus V2 API is marked beta by WarriorPlus.
 * "Cloaking" here means a branded redirect URL. Keep your affiliate disclosures, and check the rules of any ad platform you post these links on.
 
@@ -93,6 +95,9 @@ Strauss rewrites `use Bignall\WPFoundation\...` in src/ to `AffLinkCloaker\Vendo
 Renamed from Affiliate Link Cloaker. Install this, then deactivate and delete the old plugin. Links, clicks and settings are kept.
 
 == Changelog ==
+
+= 0.5.1 =
+* Hooks now start with `offer_link_cloaker_` instead of `alc_`, for example `offer_link_cloaker_destination_url`. The old names still work and show a deprecation notice when debugging is on. Nothing changes for anyone who doesn't use the hooks.
 
 = 0.5.0 =
 * New name: Offer Link Cloaker (formerly Affiliate Link Cloaker), ready for WordPress.org. The plugin folder is now offer-link-cloaker.

@@ -134,7 +134,8 @@ final class Links {
 		 * @param int    $post_id Link ID.
 		 * @param string $subid   Sub-ID from the cloaked URL, or ''.
 		 */
-		$url = (string) apply_filters( 'alc_destination_url', $url, $post_id, $subid );
+		$url = (string) apply_filters_deprecated( 'alc_destination_url', array( $url, $post_id, $subid ), '0.5.1', 'offer_link_cloaker_destination_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$url = (string) apply_filters( 'offer_link_cloaker_destination_url', $url, $post_id, $subid );
 
 		return self::isValidDestination( $url ) ? $url : '';
 	}

@@ -30,7 +30,8 @@ final class App {
 		 *
 		 * @param SourceRegistry $sources
 		 */
-		do_action( 'alc_register_sources', $sources );
+		do_action_deprecated( 'alc_register_sources', array( $sources ), '0.5.1', 'offer_link_cloaker_register_sources' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		do_action( 'offer_link_cloaker_register_sources', $sources );
 
 		self::$instance = new self( $plugin, $sources );
 
