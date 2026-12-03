@@ -1,6 +1,6 @@
 <?php
 /**
- * Creates and updates Affiliate Link posts from offers.
+ * Creates and updates Offer Link posts from offers.
  *
  * @package AffLinkCloaker
  */

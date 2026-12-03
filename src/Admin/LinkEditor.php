@@ -1,6 +1,6 @@
 <?php
 /**
- * The Affiliate Link edit screen and list table.
+ * The Offer Link edit screen and list table.
  *
  * @package AffLinkCloaker
  */
@@ -26,6 +26,28 @@ final class LinkEditor {
 		add_filter( 'manage_' . Links::POST_TYPE . '_posts_columns', array( self::class, 'columns' ) );
 		add_action( 'manage_' . Links::POST_TYPE . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+		add_filter( 'views_edit-' . Links::POST_TYPE, array( self::class, 'intro' ) );
+	}
+
+	/**
+	 * A line under the Offer Links title saying what the links are for, with a link to Import
+	 * Offers until there are some. Printed from the views filter, which runs just below the title.
+	 *
+	 * @param array<string, string> $views Status links above the list.
+	 * @return array<string, string>
+	 */
+	public static function intro( array $views ): array {
+		echo '<p class="alc-intro">' . esc_html__( 'Short, cloaked links to your affiliate offers from WarriorPlus, JVZoo and any other network.', 'offer-link-cloaker' );
+		$counts = (array) wp_count_posts( Links::POST_TYPE );
+		if ( 0 === array_sum( array_map( 'intval', $counts ) ) && current_user_can( 'edit_posts' ) ) {
+			printf(
+				' <a href="%1$s">%2$s</a>',
+				esc_url( add_query_arg( array( 'post_type' => Links::POST_TYPE, 'page' => ImportPage::SLUG ), admin_url( 'edit.php' ) ) ),
+				esc_html__( 'Import your affiliate offers', 'offer-link-cloaker' )
+			);
+		}
+		echo '</p>';
+		return $views;
 	}
 
 	public static function assets(): void {

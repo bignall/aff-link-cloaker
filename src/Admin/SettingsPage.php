@@ -1,6 +1,6 @@
 <?php
 /**
- * Affiliate Links → Settings.
+ * Offer Links → Settings.
  *
  * @package AffLinkCloaker
  */
@@ -33,7 +33,7 @@ final class SettingsPage {
 	}
 
 	public static function menu(): void {
-		add_submenu_page( 'edit.php?post_type=' . Links::POST_TYPE, __( 'Link Cloaker Settings', 'offer-link-cloaker' ), __( 'Settings', 'offer-link-cloaker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=' . Links::POST_TYPE, __( 'Offer Link Cloaker Settings', 'offer-link-cloaker' ), __( 'Settings', 'offer-link-cloaker' ), 'manage_options', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	/**
@@ -142,7 +142,7 @@ final class SettingsPage {
 		};
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Link Cloaker Settings', 'offer-link-cloaker' ); ?></h1>
+			<h1><?php esc_html_e( 'Offer Link Cloaker Settings', 'offer-link-cloaker' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php settings_fields( Settings::GROUP ); ?>
 

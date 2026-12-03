@@ -1,6 +1,6 @@
 <?php
 /**
- * Affiliate Links → Import: pick offers from a network's API, or paste a list of links.
+ * Offer Links → Import Offers: pick offers from a network's API, or paste a list of links.
  *
  * @package AffLinkCloaker
  */
@@ -31,7 +31,7 @@ final class ImportPage {
 	public static function menu(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . Links::POST_TYPE,
-			__( 'Import Offers', 'offer-link-cloaker' ),
+			__( 'Import Affiliate Offers', 'offer-link-cloaker' ),
 			__( 'Import Offers', 'offer-link-cloaker' ),
 			'edit_posts',
 			self::SLUG,
@@ -54,7 +54,7 @@ final class ImportPage {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Import Offers', 'offer-link-cloaker' ); ?></h1>
+			<h1><?php esc_html_e( 'Import Affiliate Offers', 'offer-link-cloaker' ); ?></h1>
 			<nav class="nav-tab-wrapper">
 				<?php foreach ( $sources as $slug => $source ) : ?>
 					<a href="<?php echo esc_url( self::url( array( 'tab' => $slug ) ) ); ?>" class="nav-tab <?php echo $tab === $slug ? 'nav-tab-active' : ''; ?>"><?php echo esc_html( $source->label() ); ?></a>

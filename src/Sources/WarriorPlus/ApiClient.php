@@ -60,7 +60,7 @@ final class ApiClient {
 
 		$message = (string) ( $body['errors']['message'] ?? $body['error'] ?? '' );
 		return match ( $code ) {
-			401     => new WP_Error( 'alc_wplus_auth', __( 'WarriorPlus rejected the API key. Check it under Affiliate Links → Settings.', 'offer-link-cloaker' ) . ( $message ? " ({$message})" : '' ) ),
+			401     => new WP_Error( 'alc_wplus_auth', __( 'WarriorPlus rejected the API key. Check it under Offer Links → Settings.', 'offer-link-cloaker' ) . ( $message ? " ({$message})" : '' ) ),
 			429     => new WP_Error( 'alc_wplus_rate_limited', __( 'WarriorPlus is rate-limiting requests. Try again in a few minutes.', 'offer-link-cloaker' ) ),
 			default => new WP_Error(
 				'alc_wplus_http',

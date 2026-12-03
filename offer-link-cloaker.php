@@ -3,7 +3,7 @@
  * Plugin Name:       Offer Link Cloaker
  * Plugin URI:        https://bignall.github.io/aff-link-cloaker/
  * Description:       Import your affiliate offers from WarriorPlus and JVZoo and turn them into short, cloaked, trackable redirect links you can use on this site or anywhere else.
- * Version:           0.5.1
+ * Version:           0.5.2
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            RB Creative Solutions
@@ -37,7 +37,7 @@ if ( defined( 'ALC_FILE' ) ) {
 			$settings = get_option( 'alc_settings' );
 			$text     = __( 'Two copies of Offer Link Cloaker (formerly Affiliate Link Cloaker) are active. Deactivate the older one, then delete it. Your links, clicks and settings are kept.', 'offer-link-cloaker' );
 			if ( is_array( $settings ) && ! empty( $settings['remove_data'] ) ) {
-				$text .= ' ' . __( 'First untick "Delete all links, click history and settings when the plugin is deleted" in Affiliate Links → Settings, or deleting the old copy removes them.', 'offer-link-cloaker' );
+				$text .= ' ' . __( 'First untick "Delete all links, click history and settings when the plugin is deleted" in Offer Links → Settings (Affiliate Links → Settings in the old copy), or deleting the old copy removes them.', 'offer-link-cloaker' );
 			}
 			echo '<div class="notice notice-warning"><p>' . esc_html( $text ) . '</p></div>';
 		}

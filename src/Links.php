@@ -1,6 +1,6 @@
 <?php
 /**
- * The "Affiliate Link" post type, its meta and lookups.
+ * The "Offer Link" post type, its meta and lookups.
  *
  * @package AffLinkCloaker
  */
@@ -39,13 +39,17 @@ final class Links {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Affiliate Links', 'offer-link-cloaker' ),
-					'singular_name' => __( 'Affiliate Link', 'offer-link-cloaker' ),
-					'add_new_item'  => __( 'Add Affiliate Link', 'offer-link-cloaker' ),
-					'edit_item'     => __( 'Edit Affiliate Link', 'offer-link-cloaker' ),
-					'search_items'  => __( 'Search Affiliate Links', 'offer-link-cloaker' ),
-					'not_found'     => __( 'No affiliate links found.', 'offer-link-cloaker' ),
-					'menu_name'     => __( 'Affiliate Links', 'offer-link-cloaker' ),
+					'name'               => __( 'Offer Links', 'offer-link-cloaker' ),
+					'singular_name'      => __( 'Offer Link', 'offer-link-cloaker' ),
+					'add_new_item'       => __( 'Add Offer Link', 'offer-link-cloaker' ),
+					'edit_item'          => __( 'Edit Offer Link', 'offer-link-cloaker' ),
+					'new_item'           => __( 'New Offer Link', 'offer-link-cloaker' ),
+					'view_item'          => __( 'View Offer Link', 'offer-link-cloaker' ),
+					'search_items'       => __( 'Search Offer Links', 'offer-link-cloaker' ),
+					'not_found'          => __( 'No offer links yet. Import your affiliate offers to get started.', 'offer-link-cloaker' ),
+					'not_found_in_trash' => __( 'No offer links in the Trash.', 'offer-link-cloaker' ),
+					'all_items'          => __( 'All Offer Links', 'offer-link-cloaker' ),
+					'menu_name'          => __( 'Offer Links', 'offer-link-cloaker' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,

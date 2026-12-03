@@ -4,7 +4,7 @@ Tags: affiliate, links, cloaking, warriorplus, jvzoo
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 
 Pull your affiliate offers from WarriorPlus and JVZoo and turn them into short, cloaked, trackable links.
@@ -30,8 +30,8 @@ Website and guide: https://bignall.github.io/aff-link-cloaker/
 == Installation ==
 
 1. Install from Plugins → Add New, or upload the zip.
-2. Affiliate Links → Settings: paste your WarriorPlus API key (WarriorPlus → My Account → API Key, https://warriorplus.com/account/api). To keep it out of the database, add `define( 'ALC_WARRIORPLUS_API_KEY', '...' );` to wp-config.php instead. Click "Test WarriorPlus connection".
-3. Affiliate Links → Import Offers → WarriorPlus: tick offers, click "Create cloaked links for selected offers".
+2. Offer Links → Settings: paste your WarriorPlus API key (WarriorPlus → My Account → API Key, https://warriorplus.com/account/api). To keep it out of the database, add `define( 'ALC_WARRIORPLUS_API_KEY', '...' );` to wp-config.php instead. Click "Test WarriorPlus connection".
+3. Offer Links → Import Offers → WarriorPlus: tick offers, click "Create cloaked links for selected offers".
 4. Use pretty permalinks (anything but "Plain") for /go/slug/ URLs; with plain permalinks links fall back to ?alc=slug.
 
 == Works with Where to Buy ==
@@ -95,6 +95,10 @@ Strauss rewrites `use Bignall\WPFoundation\...` in src/ to `AffLinkCloaker\Vendo
 Renamed from Affiliate Link Cloaker. Install this, then deactivate and delete the old plugin. Links, clicks and settings are kept.
 
 == Changelog ==
+
+= 0.5.2 =
+* The menu is now Offer Links, with matching labels throughout. Import Offers is headed Import Affiliate Offers, and the settings page Offer Link Cloaker Settings.
+* A line under the Offer Links title says what the links are for, with a link to Import Offers while you have none.
 
 = 0.5.1 =
 * Hooks now start with `offer_link_cloaker_` instead of `alc_`, for example `offer_link_cloaker_destination_url`. The old names still work and show a deprecation notice when debugging is on. Nothing changes for anyone who doesn't use the hooks.
